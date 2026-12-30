@@ -55,7 +55,7 @@ The default IDF generation is based on the OpenStudio CLI, but the workflow supp
 * Generally a release is made every 6 months shortly after each EnergyPus and OpenStudio release.
 * Development is done on a branch and then merged to main.
     * A pull request to main triggers an NLR Continuous Integration (CI) test which runs the test cases and reporting on remote resources.
-* To minimize the repository size test case zip files are not included in the repository. They are attached as assets to a release and are posted on [Amazon S3](http://besttest-gsr.s3-website-us-west-2.amazonaws.com/?prefix=)
+* To minimize the repository size test case zip files are not included in the repository. They are attached as assets to each [release](https://github.com/NatLabRockies/BESTEST-GSR/releases).
     * You can also checkout the repository and run any testcase in less than a minute or the suite in less than 30 minutes on most computers.
 * If you are interested in contributing please see our [contribution policy] (.github/COntributing. md)
 
@@ -161,7 +161,7 @@ The 'results' folder at the top of the repository is used to populate the `YourD
 
 ##### Files in 'results' folder.
 * The is a file named `workflow_results.csv` files with `runner.RegisterValue` data are copied here from the `out.osw` files from individual test cases.
-* Zip file with detailed results for each testcase are saved in `bestest_zips` folder. This is not committed to the repository to keep the check size smaller. Zip files from current and prior releases of are available on [Amazon S3](http://besttest-gsr.s3-website-us-west-2.amazonaws.com/?prefix=). These are created by the file named `rename_and_gather_bestest_zips.rb` in the `integration testing` directory
+* Zip file with detailed results for each testcase are saved in `bestest_zips` folder. This is not committed to the repository to keep the check size smaller. Zip files from v9.6.0 and later are attached to the [GitHub releases](https://github.com/NatLabRockies/BESTEST-GSR/releases). Zip files for v8.8.0 through v9.5.0 are available on request. These are created by the file named `rename_and_gather_bestest_zips.rb` in the `integration testing` directory
 * There are three `bestest_populate_report.rb` scrips to generate the populated Excel file for each of the three sections (Envelope, Cooling, Heating).
 * The `resources` folder contains raw Excel files from ASHRAE Standard 140-2020.
   * The `common_info.rb` file under `resources` contains organization and release specific information that gets injected into the final Excel files. This should be updated before the script is run to generate new Excel files. 
